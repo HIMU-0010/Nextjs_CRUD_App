@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+ import type { Metadata } from "next";
   import "./globals.css";
+  import { Navbar } from "@/components/layout/navbar";
 
   export const metadata: Metadata = {
     title: "Products CRUD - BitechX",
@@ -14,7 +15,10 @@ import type { Metadata } from "next";
     return (
       <html lang="en">
         <body className="font-sans antialiased">
-          {children}
+          <Navbar />
+          <main>
+            {children}
+          </main>
         </body>
       </html>
     );
