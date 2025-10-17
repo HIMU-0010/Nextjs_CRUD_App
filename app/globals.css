@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+  :root {
+    --primary-dark: #0D1821;
+    --primary-neutral: #EFF1F3;
+    --primary-green: #4E6E5D;
+    --primary-gold: #AD8A64;
+    --primary-red: #A44A3F;
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    color: var(--primary-dark);
+    background: var(--primary-neutral);
+  }
