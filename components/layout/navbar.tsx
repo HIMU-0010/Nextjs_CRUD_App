@@ -1,71 +1,52 @@
-'use client';
+"use client"
 
-  import Link from 'next/link';
-  import { usePathname } from 'next/navigation';
+import Link from "next/link"
+import Image from "next/image"
+import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import { useAppDispatch, useAppSelector } from "@/store/hooks"
+import { logout } from "@/store/slices/authSlice"
+import { LogOut } from "lucide-react"
 
-  export function Navbar() {
-    const pathname = usePathname();
+export function Navbar() {
+  const router = useRouter()
+  const dispatch = useAppDispatch()
+  const { email, isAuthenticated } = useAppSelector((state) => state.auth)
 
-    const isActive = (path: string) => {
-      if (path === '/products') {
-        return pathname === '/products' || pathname.startsWith('/products/');
-      }
-      return pathname === path;
-    };
+  const handleLogout = () => {
+    dispatch(logout())
+    router.push("/login")
+  }
 
-    return (
-      <nav className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <Link href="/products" className="flex items-center">
-              <h1 className="text-xl font-bold text-primary-green">
-                BitechX Products
-              </h1>
+  if (!isAuthenticated) {
+    return null
+  }
+
+  return (
+    <nav className="border-b border-border bg-card">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <div className="flex items-center gap-8">
+            <Link href="/products" className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <Image 
+                src="https://www.bitechx.com/icons/logo.svg" 
+                alt="BitechX Logo" 
+                width={24} 
+                height={24} 
+                className="h-7 w-7 rounded-full bg-gray-800"
+              />
+              <span>BiTechX CRUD App</span>
             </Link>
-
-            {/* Navigation Links */}
-            <div className="hidden md:flex items-center space-x-8">
-              <Link
-                href="/products"
-                className={`text-sm font-medium transition-colors hover:text-primary-green ${
-                  isActive('/products')
-                    ? 'text-primary-green'
-                    : 'text-primary-dark/70'
-                }`}
-              >
-                Products
-              </Link>
-            </div>
-
-            {/* Auth Section */}
-            <div className="flex items-center space-x-4">
-              <Link
-                href="/login"
-                className="bg-primary-green text-white px-4 py-2 rounded-md text-sm font-medium
-  hover:bg-primary-green/90 transition-colors"
-              >
-                Login
-              </Link>
-            </div>
           </div>
-
-          {/* Mobile Navigation */}
-          <div className="md:hidden pb-4">
-            <div className="flex flex-col space-y-2">
-              <Link
-                href="/products"
-                className={`text-sm font-medium transition-colors hover:text-primary-green ${
-                  isActive('/products')
-                    ? 'text-primary-green'
-                    : 'text-primary-dark/70'
-                }`}
-              >
-                Products
-              </Link>
-            </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden text-sm text-muted-foreground sm:block">{email}</span>
+            <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2 bg-transparent">
+              <LogOut className="h-4 w-4" />
+              <span className="hidden sm:inline">Logout</span>
+            </Button>
           </div>
         </div>
-      </nav>
-    );
-  }
+      </div>
+    </nav>
+  )
+}

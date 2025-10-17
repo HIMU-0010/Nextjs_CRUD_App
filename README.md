@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BiTechX CRUD App
 
-## Getting Started
+A modern product management application built with Next.js, featuring authentication, full CRUD operations, search, and filtering.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Email Authentication** - Simple login with JWT tokens
+- **Product Management** - Create, read, update, delete products
+- **Search & Filter** - Real-time search with category filtering
+
+
+## Tech Stack
+
+- **Next.js 15** (App Router) + **TypeScript**
+- **Redux Toolkit** for state management
+- **Tailwind CSS v4** + **shadcn/ui** components
+- **BitechX API** for backend services
+
+## Quick Start
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Set up environment:**
+   ```bash
+   # Create .env.local file
+   echo "API_BASE_URL=https://api.bitechx.com" > .env.local
+   ```
+
+3. **Start development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open app:** http://localhost:3000
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+
+## Project Structure
+
+```
+├── app/                    # Next.js pages (App Router)
+│   ├── login/             # Authentication
+│   └── products/          # Product management
+├── components/            # Reusable components
+│   ├── ui/               # shadcn/ui components
+│   ├── auth/             # Auth components
+│   ├── products/         # Product components
+│   └── layout/           # Layout components
+├── lib/                   # Utilities & API client
+├── store/                 # Redux state management
+└── hooks/                 # Custom React hooks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API Integration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app connects to **BitechX API** at `https://api.bitechx.com`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Key endpoints:**
+- `POST /auth` - Login with email
+- `GET /products` - List products (with pagination/filtering)
+- `GET /products/:slug` - Get product details
+- `POST /products` - Create new product
+- `PUT /products/:id` - Update product
+- `DELETE /products/:id` - Delete product
 
-## Learn More
+All requests include JWT authentication headers.
 
-To learn more about Next.js, take a look at the following resources:
+## How to Use
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Login** - Enter any valid email address
+2. **View Products** - Browse the product catalog with pagination
+3. **Search** - Use the search bar to find specific products
+4. **Filter** - Select categories to filter products
+5. **Create** - Click "Add Product" to create new products
+6. **Edit** - Click edit button on any product to modify it
+7. **Delete** - Click delete button with confirmation modal
+8. **Details** - Click on product cards to view full details
